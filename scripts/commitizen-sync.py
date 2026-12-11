@@ -106,11 +106,15 @@ def preserve_history():
     if heading.search(old):
         raise SystemExit("New version already present in changelog")
     first = re.search(r"^## \[\d+\.\d+\.\d+", old, re.M)
-    if not first:
-        raise SystemExit("No published changelog heading found; review migration")
     following = re.search(r"^## ", generated[match.end():], re.M)
     end = match.end() + following.start() if following else len(generated)
     entry = generated[match.start():end].rstrip()
+    if not first:
+        # The first tagged release has an explicitly archived, untagged history.
+        if "[Historical release notes](CHANGELOG.history.md)" not in old:
+            raise SystemExit("No published changelog heading found; review migration")
+        write(path, old.rstrip() + "\n\n" + entry + "\n")
+        return
     write(path, old[:first.start()] + entry + "\n\n" + old[first.start():])
 
 

@@ -48,7 +48,7 @@ jobs:
           before = Path(os.environ["RUNNER_TEMP"], "changelog-before.md").read_text()
           after = Path("CHANGELOG.md").read_text()
           header = re.search(r"^## \[\d+\.\d+\.\d+", before, re.M)
-          assert header and before[header.start():].strip() in after
+          assert (before[header.start():].strip() if header else before.strip()) in after
           assert re.search(r"^## \[" + re.escape(new) + r"\]", after, re.M)
           PY
           test -z "$(git status --porcelain)"
