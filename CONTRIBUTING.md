@@ -7,7 +7,7 @@ Install `uv tool install commitizen==4.20.1` and use `cz commit` locally. CI val
 Commitizen is the sole supported public JavaScript release-version and changelog generator. Do not edit release version fields or generated changelog sections manually. From a clean release branch with all tags:
 
 ```sh
-cz bump --dry-run --check-consistency
+cz bump --yes --dry-run --check-consistency
 cz bump --yes --check-consistency
 ```
 

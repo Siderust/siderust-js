@@ -33,7 +33,7 @@ jobs:
           fi
           cp CHANGELOG.md "$RUNNER_TEMP/changelog-before.md"
           git commit --allow-empty -m "fix: release rehearsal only"
-          cz bump --dry-run --increment PATCH --check-consistency
+          cz bump --yes --dry-run --increment PATCH --check-consistency
           cz bump --yes --increment PATCH --check-consistency
           new="$(cz version --project)"
           test "$new" != "$old"
