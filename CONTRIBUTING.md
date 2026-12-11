@@ -1,28 +1,18 @@
 # Contributing
 
-## Commit messages and pull requests
+Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) in English, with optional scopes and breaking-change markers. Preserve the PR title and meaningful body when squash merging.
 
-Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) in English:
+Install `uv tool install commitizen==4.20.1` and use `cz commit` locally. CI validates PR titles.
 
-```text
-<type>(<optional scope>): <description>
-feat(api): add a feature
-fix: correct an error
-refactor(core): simplify implementation
-feat(api)!: remove an obsolete interface
-```
-
-Choose a meaningful type (e.g. feat, fix, docs, refactor, perf, test, build, ci, chore, style or revert). Scopes are optional. For breaking changes, use `!` and explain the impact in the PR and commit body with a `BREAKING CHANGE:` footer where appropriate.
-
-PR titles are checked by Commitizen. When squash merging, keep the validated title as the commit subject. Intermediate commits need not pass CI individually.
-
-Optionally install the pinned tool locally:
+Commitizen is the sole supported public JavaScript release-version and changelog generator. Do not edit release version fields or generated changelog sections manually. From a clean release branch with all tags:
 
 ```sh
-uv tool install commitizen==4.20.1
-git add <files>
-cz commit
-cz check --message "fix: correct an error"
+cz bump --dry-run --check-consistency
+cz bump --yes --check-consistency
 ```
 
-Regular `git commit` is also supported. Commitizen is for commit messages only; do not use `cz bump` or `cz changelog` to replace the repository's existing release process.
+The hook synchronizes the public Node and Web package.json versions and tracked npm lockfile metadata. Internal Rust transport crates retain their own implementation versions; vendored backends, dependencies and generated WASM package metadata are not public npm release authorities.
+
+Review the generated commit and tag. Run existing Node/Web builds and tests and verify the npm registry versions before publishing either package. Publish from the validated release commit on main. If squash merging, recreate the tag on the validated merged commit using `cz version --project --tag`. No separate manual version/changelog procedure is supported.
+
+Migration baseline: both public npm manifests declare 1.0.0. The historical changelog contains a 0.1.0 section, but no Git release tags exist. The first Commitizen release uses the current npm manifest version, preserves the historical notes, and creates the first real release tag; do not fabricate retroactive tags. Confirm published npm versions before the first release. The internal Rust transport versions remain independent.

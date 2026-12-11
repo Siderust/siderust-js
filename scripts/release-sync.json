@@ -1,0 +1,21 @@
+{
+  "fields": [
+    {
+      "path": "siderust-node/package.json",
+      "pattern": "^  \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",?$"
+    },
+    {
+      "path": "siderust-web/package.json",
+      "pattern": "^  \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",?$"
+    },
+    {
+      "path": "siderust-node/package-lock.json",
+      "pattern": "^  \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",?$"
+    },
+    {
+      "path": "siderust-node/package-lock.json",
+      "pattern": "^      \"name\": \"@siderust/siderust\",\\n      \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",$"
+    }
+  ],
+  "cargo_locks": []
+}
