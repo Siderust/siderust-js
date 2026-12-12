@@ -29,17 +29,11 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: Siderust/DevOps/actions/setup-js-bindings@34eb6171ef551dbacb225b21fc4ca2e6906ea45f
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: siderust-node/package-lock.json
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            siderust-node -> siderust-node/target
-      - run: ./scripts/ci.sh install
+          node-workspace: siderust-node
+          cargo-target: siderust-node/target
       - run: ./scripts/ci.sh format
 
   lint:
@@ -50,17 +44,11 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: Siderust/DevOps/actions/setup-js-bindings@34eb6171ef551dbacb225b21fc4ca2e6906ea45f
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: siderust-node/package-lock.json
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            siderust-node -> siderust-node/target
-      - run: ./scripts/ci.sh install
+          node-workspace: siderust-node
+          cargo-target: siderust-node/target
       - run: ./scripts/ci.sh lint
 
   build:
@@ -71,23 +59,17 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: siderust-node/package-lock.json
       - uses: actions/cache@v4
         with:
           path: ${{ env.SIDERUST_DATASETS_DIR }}
           key: siderust-datasets-${{ runner.os }}-v1-${{ hashFiles('siderust/scripts/prefetch_datasets.sh') }}
           restore-keys: |
             siderust-datasets-${{ runner.os }}-v1-
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: Siderust/DevOps/actions/setup-js-bindings@34eb6171ef551dbacb225b21fc4ca2e6906ea45f
         with:
-          workspaces: |
-            siderust-node -> siderust-node/target
-      - run: ./scripts/ci.sh install
+          node-version: ${{ env.NODE_VERSION }}
+          node-workspace: siderust-node
+          cargo-target: siderust-node/target
       - run: BUILD_MODE=release ./scripts/ci.sh build
 
   test:
