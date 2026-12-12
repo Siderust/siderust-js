@@ -29,7 +29,7 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: Siderust/DevOps/actions/setup-js-bindings@f12805a369a537134244ed8ecd216bcf435620df
+      - uses: Siderust/DevOps/actions/setup-js-bindings@34eb6171ef551dbacb225b21fc4ca2e6906ea45f
         with:
           node-version: ${{ env.NODE_VERSION }}
           node-workspace: siderust-node
@@ -44,7 +44,7 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: Siderust/DevOps/actions/setup-js-bindings@f12805a369a537134244ed8ecd216bcf435620df
+      - uses: Siderust/DevOps/actions/setup-js-bindings@34eb6171ef551dbacb225b21fc4ca2e6906ea45f
         with:
           node-version: ${{ env.NODE_VERSION }}
           node-workspace: siderust-node
@@ -65,7 +65,7 @@ jobs:
           key: siderust-datasets-${{ runner.os }}-v1-${{ hashFiles('siderust/scripts/prefetch_datasets.sh') }}
           restore-keys: |
             siderust-datasets-${{ runner.os }}-v1-
-      - uses: Siderust/DevOps/actions/setup-js-bindings@f12805a369a537134244ed8ecd216bcf435620df
+      - uses: Siderust/DevOps/actions/setup-js-bindings@34eb6171ef551dbacb225b21fc4ca2e6906ea45f
         with:
           node-version: ${{ env.NODE_VERSION }}
           node-workspace: siderust-node
