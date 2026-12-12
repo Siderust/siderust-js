@@ -7,3 +7,6 @@
 [submodule "tempoch-js"]
 	path = tempoch-js
 	url = https://github.com/Siderust/tempoch-js.git
+[submodule ".github/devops"]
+	path = .github/devops
+	url = https://github.com/Siderust/DevOps.git
