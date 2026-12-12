@@ -1,5 +1,5 @@
 {
-  "changelog": "CHANGELOG.md",
+  "changelog": "RELEASES.md",
   "version_fields": [
     {
       "file": ".cz.toml",

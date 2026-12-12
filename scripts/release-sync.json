@@ -17,5 +17,6 @@
       "pattern": "^      \"name\": \"@siderust/siderust\",\\n      \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",$"
     }
   ],
-  "cargo_locks": []
+  "cargo_locks": [],
+  "changelog": "RELEASES.md"
 }

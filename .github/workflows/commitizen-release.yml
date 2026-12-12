@@ -29,7 +29,7 @@ jobs:
           else
             test -z "$(git tag --list 'v[0-9]*')"
           fi
-          cp CHANGELOG.md "$RUNNER_TEMP/changelog-before.md"
+          cp RELEASES.md "$RUNNER_TEMP/changelog-before.md"
           git commit --allow-empty -m "fix: release rehearsal only"
           cz bump --yes --dry-run --increment PATCH --check-consistency
           cz bump --yes --increment PATCH --check-consistency
@@ -44,7 +44,7 @@ jobs:
           for field in spec["fields"]:
               assert re.search(field["pattern"], Path(field["path"]).read_text(), re.M).group("version") == new, field
           before = Path(os.environ["RUNNER_TEMP"], "changelog-before.md").read_text()
-          after = Path("CHANGELOG.md").read_text()
+          after = Path("RELEASES.md").read_text()
           header = re.search(r"^## \[\d+\.\d+\.\d+", before, re.M)
           assert (before[header.start():].strip() if header else before.strip()) in after
           assert re.search(r"^## \[" + re.escape(new) + r"\]", after, re.M)
